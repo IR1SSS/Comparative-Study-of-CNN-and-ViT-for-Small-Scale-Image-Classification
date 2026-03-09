@@ -1,0 +1,62 @@
+# CIFAR-10 CNN vs Vision Transformer Experiment Configuration
+
+# Dataset configuration
+dataset:
+  name: "CIFAR10"
+  num_classes: 10
+  image_size: 32
+  mean: [0.4914, 0.4822, 0.4465]
+  std: [0.2470, 0.2435, 0.2616]
+
+# Training configuration
+training:
+  epochs: 20
+  batch_size: 64
+  num_workers: 2
+  optimizer: "Adam"
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  label_smoothing: 0.1
+  dropout: 0.1
+  scheduler: "CosineAnnealingLR"
+  warmup_epochs: 5
+
+# Data augmentation configuration
+augmentation:
+  random_crop: true
+  random_horizontal_flip: true
+  random_rotation: 15
+  color_jitter: true
+  mixup_alpha: 0.2
+  cutmix_alpha: 1.0
+  use_mixup: true  # Use MixUp, set false for CutMix
+
+# Model configuration
+model:
+  resnet:
+    pretrained: false
+    dropout: 0.0
+  vit:
+    # ViT-B/16 configuration adapted for CIFAR-10 (32x32 images)
+    image_size: 32
+    patch_size: 4
+    num_classes: 10
+    dim: 384
+    depth: 6
+    heads: 6
+    mlp_ratio: 4
+    dropout: 0.1
+    attn_dropout: 0.1
+
+# Experiment configuration
+experiment:
+  seed: 42
+  save_checkpoint: true
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+  results_dir: "experiments/results"
+
+# Device configuration
+device:
+  use_cuda: true
+  device_id: 0
